@@ -1,0 +1,28 @@
+[project]
+name = "banking_system"
+version = "0.0.1"
+authors = [
+  { name="your_name", email="your_computing_id@sfu.ca" },
+]
+description = "A small bank management package"
+readme = "README.md"
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "pytest"
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+
+[tool.pytest.ini_options]
+addopts = [
+    "--import-mode=importlib",
+]
