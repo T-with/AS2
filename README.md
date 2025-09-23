@@ -4,7 +4,7 @@ In this assignment, you will be doing some component design and some test-driven
 
 ## Setup and Running Tests
 
-Begin by [duplicating this repository privately](https://docs.github.com/en/repositories/creating-and-managing-repositories/duplicating-a-repository), adding the teaching staff as contributors, and cloning the repo to your local machine.
+Begin by [duplicating this repository privately](https://docs.github.com/en/repositories/creating-and-managing-repositories/duplicating-a-repository), and adding the teaching staff as contributors.
 
 Note: these commands should be run with python version 3. On some systems, that means using `python3` and `pip3` instead of `python` and `pip`. You can check what version `python` refers to by running `python --version`.
 
