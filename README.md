@@ -4,7 +4,7 @@ In this assignment, you will be doing some component design and some test-driven
 
 ## Setup and Running Tests
 
-Begin by forking this repository, adding the teaching staff as contributors, and cloning the repo to your local machine.
+Begin by [duplicating this repository privately](https://docs.github.com/en/repositories/creating-and-managing-repositories/duplicating-a-repository), adding the teaching staff as contributors, and cloning the repo to your local machine.
 
 Note: these commands should be run with python version 3. On some systems, that means using `python3` and `pip3` instead of `python` and `pip`. You can check what version `python` refers to by running `python --version`.
 
@@ -51,7 +51,7 @@ C - Credit Cards and Lines of Credit:
 3. Users can over-pay a credit card up to the credit limit: if your limit is \$X, you can have a balance of -\$X. If a user has a negative balance, it is added to their credit limit.
 4. Credit cards have a one-month billing cycle starting on the first of each month.
 5. Credit cards incur 20.00%/365 daily interest on each purchase. Interest is computed from the date of the transaction, but is not applied to the balance if the transaction was paid off within the current 31-day billing cycle + a 21 day grace period. So a purchase made in September will have its interest applied to the credit card balance only if it is not paid off by October 21.
-6. Lines of credit incur 10.00%/365 daily interest on each purchase, applied immediately.
+6. Lines of credit incur 10.00%/365 daily interest on each purchase, applied immediately. If on September 1 the balance is 0 and a purchase is made, on September 2nd an interest charge will be added to the balance.
 
 D - External Accounts:
 
