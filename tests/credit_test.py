@@ -7,21 +7,20 @@ import pytest
 
 from datetime import date
 
-from banking_system import Transaction # TODO: import what you need
-
-
+from banking_system import Transaction 
+from banking_system import CreditCard, ChequingAccount, ExternalAccount, LineOfCredit
 def test_credit_card_interest():
     dt1 = date(year=2025, month=9, day=1)
-    credit_card = # TODO
-    chequing = # TODO
-    external = # TODO
+    credit_card = CreditCard()
+    chequing = ChequingAccount()
+    external = ExternalAccount()
 
     # spend $1000 first day of the billing cycle
     txn1 = Transaction(credit_card, external, 1000, dt1)
     txn1.apply()
 
     # move forward one day
-    credit_card.accrue()
+    credit_card.accrue(dt1 + timedelta(days=1))
     
     # spend $1001 second day of the billing cycle
     dt2 = date(year=2025, month=9, day=2)
@@ -35,8 +34,10 @@ def test_credit_card_interest():
     days_elapsed = credit_card.billing_cycle + credit_card.grace_period
 
     # accrue for the rest of the billing cycle + grace period (since we already moved forward one day)
+    current_date = dt2
     for _ in range(days_elapsed):
-        credit_card.accrue()
+        current_date += timedelta(days=1)
+        credit_card.accrue(current_date)
 
 
     # grace period has ended, so interest should be applied from purchase date
@@ -52,16 +53,16 @@ def test_credit_card_interest():
     txn3.apply()
 
     # move forward one day
-    credit_card.accrue()
+    credit_card.accrue(dt3 + timedelta(days=1))
 
     expected_balance = (1000*txn1_interest + 1001*txn2_interest - 1500)*(1+daily_rate)
     assert credit_card.balance == pytest.approx(expected_balance)
 
 
 def test_line_of_credit_interest():
-    line_of_credit = # TODO
-    chequing = # TODO
-    external = # TODO
+    line_of_credit = LineOfCredit()
+    chequing = ChequingAccount()
+    external = ExternalAccount()
 
     # spend $1000
     dt = date(year=2025, month=9, day=1)
@@ -69,7 +70,7 @@ def test_line_of_credit_interest():
     txn.apply()
 
     # move forward one day
-    line_of_credit.accrue()
+    line_of_credit.accrue(dt + timedelta(days=1))
 
     # interest is immediately applied
     daily_rate = line_of_credit.annual_rate / 365
@@ -81,7 +82,7 @@ def test_line_of_credit_interest():
     txn2.apply()
 
     # move forward one day
-    line_of_credit.accrue()
+    line_of_credit.accrue(dt + timedelta(days=1))
 
     assert line_of_credit.balance == pytest.approx((balance_day1 - 500)*(1+daily_rate))
     
