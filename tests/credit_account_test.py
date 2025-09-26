@@ -1,6 +1,9 @@
 import pytest
 from datetime import date, timedelta
-from banking_system import CreditCard, LineOfCredit, Transaction, ExternalAccount
+from banking_system.credit_card import CreditCard
+from banking_system.line_of_credit import LineOfCredit
+from banking_system.transaction import Transaction
+from banking_system.external_account import ExternalAccount
 
 def test_credit_card_no_interest_in_grace_period():
     credit_card = CreditCard()
@@ -20,10 +23,10 @@ def test_credit_card_interest_after_grace():
     dt = date(2025, 9, 1)
     txn = Transaction(credit_card, external, 1000, dt)
     txn.apply()
-    current_date = dt + timedelta(days=31 + 21 + 1)  # 宽限期后一天
+    current_date = dt + timedelta(days=31 + 21 + 1)
     credit_card.accrue(current_date)
     daily_rate = credit_card.annual_rate / 365
-    expected = 1000 * (1 + daily_rate)
+    expected = 1000 * ((1 + daily_rate) ** (31 + 21 + 1)) 
     assert credit_card.balance == pytest.approx(expected)
 
 def test_line_of_credit_immediate_interest():

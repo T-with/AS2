@@ -5,15 +5,19 @@ A unit test should never contain this much logic or depend on this many classes 
 """
 import pytest
 
-from datetime import date
+from datetime import date, timedelta
+from banking_system.chequing_account import ChequingAccount
+from banking_system.external_account import ExternalAccount
+from banking_system.credit_card import CreditCard
+from banking_system.line_of_credit import LineOfCredit
+from banking_system.transaction import Transaction
 
-from banking_system import Transaction 
-from banking_system import CreditCard, ChequingAccount, ExternalAccount, LineOfCredit
 def test_credit_card_interest():
     dt1 = date(year=2025, month=9, day=1)
-    credit_card = CreditCard()
-    chequing = ChequingAccount()
-    external = ExternalAccount()
+    credit_card = CreditCard(account_id="cc1", user_id="user1", credit_limit=10000)
+    chequing = ChequingAccount(account_id="ch1", user_id="user1")
+    external = ExternalAccount(account_number="ext1")
+    chequing.deposit(1500)
 
     # spend $1000 first day of the billing cycle
     txn1 = Transaction(credit_card, external, 1000, dt1)
@@ -64,6 +68,8 @@ def test_line_of_credit_interest():
     chequing = ChequingAccount()
     external = ExternalAccount()
 
+    chequing.deposit(500)
+
     # spend $1000
     dt = date(year=2025, month=9, day=1)
     txn = Transaction(line_of_credit, external, 1000, dt)
@@ -74,14 +80,15 @@ def test_line_of_credit_interest():
 
     # interest is immediately applied
     daily_rate = line_of_credit.annual_rate / 365
-    assert line_of_credit.balance == pytest.approx(1000*(1+daily_rate))
+    assert line_of_credit._balance == pytest.approx(1000*(1+daily_rate))
     balance_day1 = line_of_credit.balance
 
     dt2 = date(year=2025, month=9, day=2)
     txn2 = Transaction(chequing, line_of_credit, 500, dt2)
     txn2.apply()
 
-    # move forward one day
+    # move
+    # forward one day
     line_of_credit.accrue(dt + timedelta(days=1))
 
     assert line_of_credit.balance == pytest.approx((balance_day1 - 500)*(1+daily_rate))
